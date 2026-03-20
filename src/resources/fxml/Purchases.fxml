@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1200.0" stylesheets="/css/style.css" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.inventory.controller.PurchasesController">
+   <top>
+      <VBox styleClass="header" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+               <children>
+                  <Button styleClass="action-button secondary" text="? Back to Dashboard" onAction="#handleBackToDashboard" />
+                  <Label styleClass="header-title" text="Purchase Management" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+      </VBox>
+   </top>
+   <center>
+      <VBox spacing="20.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+         <children>
+            <!-- Toolbar -->
+            <HBox spacing="10.0">
+               <children>
+                  <Button styleClass="action-button" text="New Purchase" onAction="#handleNewPurchase" />
+                  <Button styleClass="action-button" text="Edit Purchase" onAction="#handleEditPurchase" />
+                  <Button styleClass="action-button danger" text="Delete Purchase" onAction="#handleDeletePurchase" />
+                  <Button styleClass="action-button secondary" text="Refresh" onAction="#handleRefresh" />
+                  <Button styleClass="action-button secondary" text="Receive Stock" onAction="#handleReceiveStock" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="searchField" promptText="Search purchases..." prefWidth="200.0" />
+                  <ComboBox fx:id="statusFilter" prefWidth="150.0" promptText="Filter by Status" />
+               </children>
+            </HBox>
+            
+            <!-- Purchases Table -->
+            <VBox styleClass="product-table" VBox.vgrow="ALWAYS">
+               <children>
+                  <TableView fx:id="purchasesTable" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="purchaseNumberColumn" prefWidth="120.0" text="Purchase #" />
+                        <TableColumn fx:id="supplierColumn" prefWidth="150.0" text="Supplier" />
+                        <TableColumn fx:id="dateColumn" prefWidth="120.0" text="Date" />
+                        <TableColumn fx:id="totalAmountColumn" prefWidth="120.0" text="Total (R)" />
+                        <TableColumn fx:id="statusColumn" prefWidth="100.0" text="Status" />
+                        <TableColumn fx:id="paymentStatusColumn" prefWidth="120.0" text="Payment" />
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+            
+            <!-- Purchase Form (Hidden by default) -->
+            <VBox fx:id="formContainer" styleClass="form-container" spacing="15.0" managed="false" visible="false">
+               <children>
+                  <Label fx:id="formTitle" styleClass="section-title" text="New Purchase Order" />
+                  
+                  <GridPane hgap="20.0" vgap="10.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" percentWidth="30.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" percentWidth="30.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     
+                     <children>
+                        <Label styleClass="form-label" text="Purchase #:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="purchaseNumberField" styleClass="form-field" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        
+                        <Label styleClass="form-label" text="Supplier:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="supplierCombo" styleClass="form-field" prefWidth="150.0" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        
+                        <Label styleClass="form-label" text="Purchase Date:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <DatePicker fx:id="purchaseDatePicker" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        
+                        <Label styleClass="form-label" text="Expected Delivery:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <DatePicker fx:id="expectedDeliveryPicker" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                        
+                        <Label styleClass="form-label" text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <ComboBox fx:id="statusCombo" styleClass="form-field" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        
+                        <Label styleClass="form-label" text="Payment Status:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                        <ComboBox fx:id="paymentStatusCombo" styleClass="form-field" prefWidth="150.0" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                        
+                        <Label styleClass="form-label" text="Notes:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextArea fx:id="notesArea" prefHeight="60.0" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.columnSpan="3" />
+                     </children>
+                  </GridPane>
+                  
+                  <!-- Purchase Items Section -->
+                  <Label styleClass="section-title" text="Purchase Items" />
+                  
+                  <HBox spacing="10.0">
+                     <children>
+                        <ComboBox fx:id="productCombo" prefWidth="250.0" promptText="Select Product" />
+                        <TextField fx:id="itemQuantityField" prefWidth="100.0" promptText="Quantity" />
+                        <TextField fx:id="itemPriceField" prefWidth="120.0" promptText="Unit Price (R)" />
+                        <Button styleClass="action-button" text="Add Item" onAction="#handleAddItem" />
+                     </children>
+                  </HBox>
+                  
+                  <TableView fx:id="itemsTable" prefHeight="150.0">
+                     <columns>
+                        <TableColumn fx:id="itemProductColumn" prefWidth="250.0" text="Product" />
+                        <TableColumn fx:id="itemQuantityColumn" prefWidth="80.0" text="Qty" />
+                        <TableColumn fx:id="itemPriceColumn" prefWidth="120.0" text="Unit Price" />
+                        <TableColumn fx:id="itemTotalColumn" prefWidth="120.0" text="Total" />
+                        <TableColumn fx:id="itemActionColumn" prefWidth="80.0" text="Action" />
+                     </columns>
+                  </TableView>
+                  
+                  <HBox alignment="CENTER_RIGHT" spacing="20.0">
+                     <children>
+                        <Label text="Subtotal:" style="-fx-font-weight: bold;" />
+                        <Label fx:id="subtotalLabel" text="R0.00" />
+                        <Label text="VAT (15%):" style="-fx-font-weight: bold;" />
+                        <Label fx:id="vatLabel" text="R0.00" />
+                        <Label text="Total:" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+                        <Label fx:id="totalLabel" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="R0.00" />
+                     </children>
+                  </HBox>
+                  
+                  <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                     <children>
+                        <Button styleClass="action-button" text="Save Purchase" onAction="#handleSavePurchase" />
+                        <Button styleClass="action-button secondary" text="Cancel" onAction="#handleCancelForm" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
+
+

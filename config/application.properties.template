@@ -1,0 +1,50 @@
+# Database Configuration
+db.host=localhost
+db.port=3306
+db.name=inventory_db
+db.username=root
+db.password=Malema01!
+db.useSSL=false
+db.serverTimezone=UTC
+
+# Application Settings
+app.name=Inventory & Sales Management System
+app.version=1.0.0
+app.company=Your Company Name
+app.supportEmail=support@example.com
+
+# Inventory Settings
+inventory.low.stock.threshold=10
+inventory.expiry.warning.days=30
+inventory.default.valuation.method=FIFO
+
+# Report Settings
+report.default.date.range=30
+report.export.path=./reports/
+
+# UI Settings
+ui.theme=default
+ui.date.format=yyyy-MM-dd
+ui.time.format=HH:mm:ss
+ui.currency.symbol=$
+ui.rows.per.page=50
+
+# Backup Settings
+backup.enabled=true
+backup.path=./backups/
+backup.interval.hours=24
+backup.retention.days=7
+
+# Email Settings
+email.smtp.host=smtp.gmail.com
+email.smtp.port=587
+email.smtp.auth=true
+email.smtp.starttls=true
+email.username=
+email.password=
+
+# Logging
+logging.level=INFO
+logging.file=./logs/app.log
+logging.max.size=10MB
+logging.max.history=5

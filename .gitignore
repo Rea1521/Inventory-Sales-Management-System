@@ -1,0 +1,36 @@
+# Compiled files
+target/
+*.class
+
+# IDE files
+.vscode/
+.classpath
+.project
+.settings/
+*.iml
+.idea/
+
+# Database and config (keep template, ignore actual)
+config/application.properties
+!config/application.properties.template
+
+# Logs and reports
+logs/
+reports/
+backups/
+*.log
+*.pdf
+*.csv
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Maven
+dependency-reduced-pom.xml
+
+# Backup files
+*.bak
+*.backup
+*.backup2
+*.backup3

@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1200.0" stylesheets="/css/style.css" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.inventory.controller.ReportController">
+   <top>
+      <VBox styleClass="header" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+               <children>
+                  <Button styleClass="action-button secondary" text="? Back to Dashboard" onAction="#handleBackToDashboard" />
+                  <Label styleClass="header-title" text="Reports &amp; Analytics" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+      </VBox>
+   </top>
+   <center>
+      <VBox spacing="20.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+         <children>
+            <!-- Report Controls -->
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+               <children>
+                  <Label text="Report Type:" style="-fx-font-weight: bold;" />
+                  <ComboBox fx:id="reportTypeCombo" prefWidth="200.0" />
+                  <Label text="Date Range:" style="-fx-font-weight: bold;" />
+                  <DatePicker fx:id="startDatePicker" prefWidth="150.0" promptText="Start Date" />
+                  <Label text="to" />
+                  <DatePicker fx:id="endDatePicker" prefWidth="150.0" promptText="End Date" />
+                  <Button styleClass="action-button" text="Generate Report" onAction="#generateReport" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button styleClass="action-button secondary" text="Export PDF" onAction="#handleExportPDF" />
+                  <Button styleClass="action-button secondary" text="Export CSV" onAction="#handleExportCSV" />
+                  <Button styleClass="action-button secondary" text="Print" onAction="#handlePrint" />
+                  <Button styleClass="action-button secondary" text="Refresh" onAction="#handleRefresh" />
+               </children>
+            </HBox>
+            
+            <!-- Quick Date Filters -->
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+               <children>
+                  <Label text="Quick Filters:" style="-fx-font-weight: bold;" />
+                  <Button styleClass="action-button secondary" text="Today" onAction="#handleTodayFilter" />
+                  <Button styleClass="action-button secondary" text="This Week" onAction="#handleThisWeekFilter" />
+                  <Button styleClass="action-button secondary" text="This Month" onAction="#handleThisMonthFilter" />
+                  <Button styleClass="action-button secondary" text="Last Month" onAction="#handleLastMonthFilter" />
+                  <Button styleClass="action-button secondary" text="This Year" onAction="#handleThisYearFilter" />
+               </children>
+            </HBox>
+            
+            <!-- Summary Cards -->
+            <GridPane hgap="20.0" vgap="10.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66" />
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66" />
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66" />
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66" />
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66" />
+                  <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <VBox styleClass="stat-card" GridPane.columnIndex="0">
+                     <children>
+                        <Label styleClass="stat-label" text="Total Revenue" />
+                        <Label fx:id="totalRevenueLabel" styleClass="stat-value" text="R0.00" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </VBox>
+                  <VBox styleClass="stat-card" GridPane.columnIndex="1">
+                     <children>
+                        <Label styleClass="stat-label" text="Total Cost" />
+                        <Label fx:id="totalCostLabel" styleClass="stat-value" text="R0.00" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </VBox>
+                  <VBox styleClass="stat-card" GridPane.columnIndex="2">
+                     <children>
+                        <Label styleClass="stat-label" text="Gross Profit" />
+                        <Label fx:id="grossProfitLabel" styleClass="stat-value" text="R0.00" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </VBox>
+                  <VBox styleClass="stat-card" GridPane.columnIndex="3">
+                     <children>
+                        <Label styleClass="stat-label" text="Profit Margin" />
+                        <Label fx:id="profitMarginLabel" styleClass="stat-value" text="0%" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </VBox>
+                  <VBox styleClass="stat-card" GridPane.columnIndex="4">
+                     <children>
+                        <Label styleClass="stat-label" text="Transactions" />
+                        <Label fx:id="totalTransactionsLabel" styleClass="stat-value" text="0" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </VBox>
+                  <VBox styleClass="stat-card" GridPane.columnIndex="5">
+                     <children>
+                        <Label styleClass="stat-label" text="Avg Transaction" />
+                        <Label fx:id="averageTransactionLabel" styleClass="stat-value" text="R0.00" />
+                     </children>
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </VBox>
+               </children>
+            </GridPane>
+            
+            <!-- Charts and Tables -->
+            <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+               <tabs>
+                  <!-- Sales Chart Tab -->
+                  <Tab text="Sales Chart">
+                     <content>
+                        <VBox spacing="10.0">
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <BarChart fx:id="salesChart" VBox.vgrow="ALWAYS" prefHeight="400.0">
+                                 <xAxis>
+                                    <CategoryAxis side="BOTTOM" label="Date" />
+                                 </xAxis>
+                                 <yAxis>
+                                    <NumberAxis side="LEFT" label="Revenue (R)" />
+                                 </yAxis>
+                              </BarChart>
+                           </children>
+                        </VBox>
+                     </content>
+                  </Tab>
+                  
+                  <!-- Category Analysis Tab -->
+                  <Tab text="Category Analysis">
+                     <content>
+                        <VBox spacing="10.0">
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <PieChart fx:id="categoryChart" VBox.vgrow="ALWAYS" prefHeight="400.0" 
+                                        title="Sales by Category" labelsVisible="true" />
+                           </children>
+                        </VBox>
+                     </content>
+                  </Tab>
+                  
+                  <!-- Top Products Tab -->
+                  <Tab text="Top Products">
+                     <content>
+                        <VBox spacing="10.0">
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <Label styleClass="section-title" text="Top Selling Products" />
+                              <TableView fx:id="topProductsTable" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="productNameColumn" prefWidth="300.0" text="Product Name" />
+                                    <TableColumn fx:id="productSalesColumn" prefWidth="150.0" text="Units Sold" />
+                                    <TableColumn fx:id="productRevenueColumn" prefWidth="150.0" text="Revenue (R)" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </VBox>
+                     </content>
+                  </Tab>
+                  
+                  <!-- Low Stock Tab -->
+                  <Tab text="Low Stock Alert">
+                     <content>
+                        <VBox spacing="10.0">
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <Label styleClass="section-title" text="Products Below Reorder Level" />
+                              <TableView fx:id="lowStockTable" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="lowStockNameColumn" prefWidth="300.0" text="Product Name" />
+                                    <TableColumn fx:id="lowStockQuantityColumn" prefWidth="150.0" text="Current Stock" />
+                                    <TableColumn fx:id="lowStockReorderColumn" prefWidth="150.0" text="Reorder Level" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </VBox>
+                     </content>
+                  </Tab>
+                  
+                  <!-- Inventory Value Tab -->
+                  <Tab text="Inventory Value">
+                     <content>
+                        <VBox spacing="20.0">
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                           <children>
+                              <GridPane hgap="20.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="33.33" />
+                                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="33.33" />
+                                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="33.33" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <VBox styleClass="stat-card" GridPane.columnIndex="0">
+                                       <children>
+                                          <Label styleClass="stat-label" text="Inventory Value (Cost)" />
+                                          <Label fx:id="inventoryCostLabel" styleClass="stat-value" text="R0.00" />
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                       </padding>
+                                    </VBox>
+                                    <VBox styleClass="stat-card" GridPane.columnIndex="1">
+                                       <children>
+                                          <Label styleClass="stat-label" text="Inventory Value (Retail)" />
+                                          <Label fx:id="inventoryRetailLabel" styleClass="stat-value" text="R0.00" />
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                       </padding>
+                                    </VBox>
+                                    <VBox styleClass="stat-card" GridPane.columnIndex="2">
+                                       <children>
+                                          <Label styleClass="stat-label" text="Potential Profit" />
+                                          <Label fx:id="potentialProfitLabel" styleClass="stat-value" text="R0.00" />
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                       </padding>
+                                    </VBox>
+                                 </children>
+                              </GridPane>
+                              
+                              <Label styleClass="section-title" text="Expiring Batches" />
+                              <TableView fx:id="expiringBatchesTable" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="batchProductColumn" prefWidth="200.0" text="Product" />
+                                    <TableColumn fx:id="batchNumberColumn" prefWidth="120.0" text="Batch #" />
+                                    <TableColumn fx:id="batchQuantityColumn" prefWidth="100.0" text="Quantity" />
+                                    <TableColumn fx:id="batchExpiryColumn" prefWidth="100.0" text="Expiry Date" />
+                                    <TableColumn fx:id="batchWarehouseColumn" prefWidth="120.0" text="Warehouse" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </VBox>
+                     </content>
+                  </Tab>
+               </tabs>
+            </TabPane>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
+
+
+

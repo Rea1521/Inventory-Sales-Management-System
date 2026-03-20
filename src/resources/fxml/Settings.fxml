@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1200.0" stylesheets="/css/style.css" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.inventory.controller.SettingsController">
+   <top>
+      <VBox styleClass="header" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+               <children>
+                  <Button styleClass="action-button secondary" text="← Back to Dashboard" onAction="#handleBackToDashboard" />
+                  <Label styleClass="header-title" text="Application Settings" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+      </VBox>
+   </top>
+   <center>
+      <VBox spacing="20.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+         <children>
+            <!-- Settings Tabs -->
+            <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                <tabs>
+                    <!-- Database Tab -->
+                    <Tab text="Database">
+                        <content>
+                            <VBox spacing="20.0">
+                                <padding>
+                                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                </padding>
+                                <children>
+                                    <GridPane hgap="20.0" vgap="15.0">
+                                        <columnConstraints>
+                                            <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0" />
+                                            <ColumnConstraints hgrow="SOMETIMES" percentWidth="30.0" />
+                                            <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0" />
+                                            <ColumnConstraints hgrow="SOMETIMES" percentWidth="30.0" />
+                                        </columnConstraints>
+                                        <rowConstraints>
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                        </rowConstraints>
+                                        
+                                        <children>
+                                            <Label styleClass="form-label" text="Host:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                            <TextField fx:id="dbHostField" styleClass="form-field" text="localhost" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                            
+                                            <Label styleClass="form-label" text="Port:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                            <TextField fx:id="dbPortField" styleClass="form-field" text="5432" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                                            
+                                            <Label styleClass="form-label" text="Database Name:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                            <TextField fx:id="dbNameField" styleClass="form-field" text="inventory_db" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="3" />
+                                            
+                                            <Label styleClass="form-label" text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                            <TextField fx:id="dbUsernameField" styleClass="form-field" text="postgres" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                            
+                                            <Label styleClass="form-label" text="Password:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                            <PasswordField fx:id="dbPasswordField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                                            
+                                            <Label styleClass="form-label" text="Use SSL:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                            <CheckBox fx:id="dbSSLField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                        </children>
+                                    </GridPane>
+                                    
+                                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                        <children>
+                                            <Button styleClass="action-button secondary" text="Test Connection" onAction="#handleTestConnection" />
+                                            <Label fx:id="dbStatusLabel" styleClass="form-label" text="Not Connected" />
+                                        </children>
+                                    </HBox>
+                                </children>
+                            </VBox>
+                        </content>
+                    </Tab>
+                    
+                    <!-- Inventory Tab -->
+                    <Tab text="Inventory">
+                        <content>
+                            <VBox spacing="20.0">
+                                <padding>
+                                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                </padding>
+                                <children>
+                                    <GridPane hgap="20.0" vgap="15.0">
+                                        <columnConstraints>
+                                            <ColumnConstraints hgrow="SOMETIMES" percentWidth="30.0" />
+                                            <ColumnConstraints hgrow="SOMETIMES" percentWidth="70.0" />
+                                        </columnConstraints>
+                                        <rowConstraints>
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                        </rowConstraints>
+                                        
+                                        <children>
+                                            <Label styleClass="form-label" text="Valuation Method:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                            <ComboBox fx:id="valuationMethodCombo" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                            
+                                            <Label styleClass="form-label" text="Low Stock Threshold:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                            <TextField fx:id="lowStockThresholdField" styleClass="form-field" text="10" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                            
+                                            <Label styleClass="form-label" text="Expiry Warning (days):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                            <TextField fx:id="expiryWarningDaysField" styleClass="form-field" text="30" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                            
+                                            <Label styleClass="form-label" text="Report Export Path:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                            <HBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                                <children>
+                                                    <TextField fx:id="reportPathField" styleClass="form-field" HBox.hgrow="ALWAYS" />
+                                                    <Button styleClass="action-button secondary" text="Browse" onAction="#handleBrowseReportPath" />
+                                                </children>
+                                            </HBox>
+                                        </children>
+                                    </GridPane>
+                                </children>
+                            </VBox>
+                        </content>
+                    </Tab>
+                    
+                    <!-- UI Settings Tab -->
+                    <Tab text="UI Settings">
+                        <content>
+                            <VBox spacing="20.0">
+                                <padding>
+                                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                </padding>
+                                <children>
+                                    <GridPane hgap="20.0" vgap="15.0">
+                                        <columnConstraints>
+                                            <ColumnConstraints hgrow="SOMETIMES" percentWidth="30.0" />
+                                            <ColumnConstraints hgrow="SOMETIMES" percentWidth="70.0" />
+                                        </columnConstraints>
+                                        <rowConstraints>
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                        </rowConstraints>
+                                        
+                                        <children>
+                                            <Label styleClass="form-label" text="Theme:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                            <ComboBox fx:id="themeCombo" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                            
+                                            <Label styleClass="form-label" text="Date Format:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                            <TextField fx:id="dateFormatField" styleClass="form-field" text="yyyy-MM-dd" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                            
+                                            <Label styleClass="form-label" text="Rows per Page:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                            <TextField fx:id="rowsPerPageField" styleClass="form-field" text="50" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                        </children>
+                                    </GridPane>
+                                </children>
+                            </VBox>
+                        </content>
+                    </Tab>
+                    
+                    <!-- Backup Tab -->
+                    <Tab text="Backup">
+                        <content>
+                            <VBox spacing="20.0">
+                                <padding>
+                                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                                </padding>
+                                <children>
+                                    <GridPane hgap="20.0" vgap="15.0">
+                                        <columnConstraints>
+                                            <ColumnConstraints hgrow="SOMETIMES" percentWidth="30.0" />
+                                            <ColumnConstraints hgrow="SOMETIMES" percentWidth="70.0" />
+                                        </columnConstraints>
+                                        <rowConstraints>
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                        </rowConstraints>
+                                        
+                                        <children>
+                                            <Label styleClass="form-label" text="Enable Auto Backup:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                            <CheckBox fx:id="backupEnabledField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                            
+                                            <Label styleClass="form-label" text="Backup Path:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                            <HBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                                <children>
+                                                    <TextField fx:id="backupPathField" styleClass="form-field" HBox.hgrow="ALWAYS" />
+                                                    <Button styleClass="action-button secondary" text="Browse" onAction="#handleBrowseBackupPath" />
+                                                </children>
+                                            </HBox>
+                                            
+                                            <Label styleClass="form-label" text="Backup Interval (hours):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                            <TextField fx:id="backupIntervalField" styleClass="form-field" text="24" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                            
+                                            <Label styleClass="form-label" text="Retention (days):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                            <TextField fx:id="backupRetentionField" styleClass="form-field" text="7" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                        </children>
+                                    </GridPane>
+                                    
+                                    <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                        <children>
+                                            <Button styleClass="action-button" text="Backup Now" onAction="#handleBackupNow" />
+                                            <Button styleClass="action-button secondary" text="Restore Backup" onAction="#handleRestoreBackup" />
+                                            <Region HBox.hgrow="ALWAYS" />
+                                            <Label fx:id="lastBackupLabel" styleClass="form-label" text="Last backup: Never" />
+                                        </children>
+                                    </HBox>
+                                </children>
+                            </VBox>
+                        </content>
+                    </Tab>
+                    
+                    <!-- About Tab -->
+                    <Tab text="About">
+                        <content>
+                            <VBox spacing="20.0" alignment="CENTER">
+                                <padding>
+                                    <Insets bottom="40.0" left="20.0" right="20.0" top="40.0" />
+                                </padding>
+                                <children>
+                                    <Label styleClass="header-title" text="Inventory &amp; Sales Management System" />
+                                    <Label styleClass="section-title" fx:id="appVersionLabel" text="Version 1.0.0" />
+                                    <Label text="A professional inventory and sales management solution" style="-fx-font-size: 14px;" />
+                                    <Label text="© 2026 Mahlangu Technoologies. All rights reserved." style="-fx-font-size: 12px;" />
+                                    <Region prefHeight="20.0" />
+                                    <Label text="Developed with:" style="-fx-font-weight: bold;" />
+                                    <Label text="Java 17, JavaFX, PostgreSQL" />
+                                    <Label text="License: MIT" />
+                                </children>
+                            </VBox>
+                        </content>
+                    </Tab>
+                </tabs>
+            </TabPane>
+            
+            <!-- Action Buttons -->
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                <children>
+                    <Button styleClass="action-button secondary" text="Export Settings" onAction="#handleExportSettings" />
+                    <Button styleClass="action-button secondary" text="Import Settings" onAction="#handleImportSettings" />
+                    <Button styleClass="action-button secondary" text="Reset to Defaults" onAction="#handleResetDefaults" />
+                    <Button styleClass="action-button" text="Save Settings" onAction="#handleSaveSettings" />
+                </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
+

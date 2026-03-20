@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1200.0" stylesheets="/css/style.css" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.inventory.controller.CustomersController">
+   <top>
+      <VBox styleClass="header" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+               <children>
+                  <Button styleClass="action-button secondary" text="? Back to Dashboard" onAction="#handleBackToDashboard" />
+                  <Label styleClass="header-title" text="Customer Management" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+      </VBox>
+   </top>
+   <center>
+      <VBox spacing="20.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+         <children>
+            <!-- Toolbar -->
+            <HBox spacing="10.0">
+               <children>
+                  <Button styleClass="action-button" text="Add Customer" onAction="#handleAddCustomer" />
+                  <Button styleClass="action-button" text="Edit Customer" onAction="#handleEditCustomer" />
+                  <Button styleClass="action-button danger" text="Delete Customer" onAction="#handleDeleteCustomer" />
+                  <Button styleClass="action-button secondary" text="Refresh" onAction="#handleRefresh" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="searchField" promptText="Search customers..." prefWidth="250.0" />
+                  <ComboBox fx:id="typeFilter" prefWidth="150.0" promptText="Filter by Type" />
+               </children>
+            </HBox>
+            
+            <!-- Customers Table -->
+            <VBox styleClass="product-table" VBox.vgrow="ALWAYS">
+               <children>
+                  <TableView fx:id="customersTable" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="idColumn" prefWidth="50.0" text="ID" />
+                        <TableColumn fx:id="nameColumn" prefWidth="150.0" text="Name" />
+                        <TableColumn fx:id="companyColumn" prefWidth="150.0" text="Company" />
+                        <TableColumn fx:id="emailColumn" prefWidth="180.0" text="Email" />
+                        <TableColumn fx:id="phoneColumn" prefWidth="120.0" text="Phone" />
+                        <TableColumn fx:id="cityColumn" prefWidth="100.0" text="City" />
+                        <TableColumn fx:id="typeColumn" prefWidth="100.0" text="Type" />
+                        <TableColumn fx:id="pointsColumn" prefWidth="100.0" text="Loyalty Pts" />
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+            
+            <!-- Customer Form (Hidden by default) -->
+            <VBox fx:id="formContainer" styleClass="form-container" spacing="15.0" managed="false" visible="false">
+               <children>
+                  <Label fx:id="formTitle" styleClass="section-title" text="Add New Customer" />
+                  
+                  <GridPane hgap="20.0" vgap="10.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" percentWidth="30.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" percentWidth="30.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     
+                     <children>
+                        <!-- Row 0 -->
+                        <Label styleClass="form-label" text="First Name:*" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="firstNameField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        
+                        <Label styleClass="form-label" text="Last Name:*" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <TextField fx:id="lastNameField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        
+                        <!-- Row 1 -->
+                        <Label styleClass="form-label" text="Company:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="companyField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        
+                        <Label styleClass="form-label" text="ID Number:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <TextField fx:id="idNumberField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                        
+                        <!-- Row 2 -->
+                        <Label styleClass="form-label" text="Email:*" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="emailField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        
+                        <Label styleClass="form-label" text="Phone:*" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                        <TextField fx:id="phoneField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                        
+                        <!-- Row 3 -->
+                        <Label styleClass="form-label" text="Alt Phone:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="altPhoneField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        
+                        <Label styleClass="form-label" text="Customer Type:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                        <ComboBox fx:id="customerTypeCombo" styleClass="form-field" prefWidth="150.0" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                        
+                        <!-- Row 4 -->
+                        <Label styleClass="form-label" text="Address:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                        <TextField fx:id="addressField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="4" GridPane.columnSpan="3" />
+                        
+                        <!-- Row 5 -->
+                        <Label styleClass="form-label" text="City:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                        <TextField fx:id="cityField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        
+                        <Label styleClass="form-label" text="Province:" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+                        <ComboBox fx:id="provinceCombo" styleClass="form-field" prefWidth="150.0" GridPane.columnIndex="3" GridPane.rowIndex="5" />
+                        
+                        <!-- Row 6 -->
+                        <Label styleClass="form-label" text="Postal Code:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                        <TextField fx:id="postalCodeField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                        
+                        <Label styleClass="form-label" text="Loyalty Points:" GridPane.columnIndex="2" GridPane.rowIndex="6" />
+                        <TextField fx:id="loyaltyPointsField" styleClass="form-field" text="0" GridPane.columnIndex="3" GridPane.rowIndex="6" />
+                     </children>
+                  </GridPane>
+                  
+                  <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                     <children>
+                        <Button styleClass="action-button" text="Save Customer" onAction="#handleSaveCustomer" />
+                        <Button styleClass="action-button secondary" text="Cancel" onAction="#handleCancelForm" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
+
+

@@ -1,0 +1,35 @@
+    public List<Sale> getAllSales() {
+        List<Sale> sales = new ArrayList<>();
+        String sql = "SELECT * FROM sales ORDER BY sale_date DESC";
+        
+        System.out.println("?? [DEBUG] SaleDAO.getAllSales() called");
+        
+        // Use try-with-resources to automatically close connection
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            if (conn == null) {
+                System.err.println("? [ERROR] Database connection is NULL!");
+                return sales;
+            }
+            System.out.println("? [DEBUG] Database connection obtained successfully");
+            
+            try (Statement stmt = conn.createStatement();
+                 ResultSet rs = stmt.executeQuery(sql)) {
+                
+                System.out.println("? [DEBUG] Query executed successfully");
+                
+                int count = 0;
+                while (rs.next()) {
+                    count++;
+                    Sale sale = mapResultSetToSale(rs);
+                    sales.add(sale);
+                    System.out.println("? Loaded sale: " + sale.getInvoiceNumber() + " - R" + sale.getTotalAmount());
+                }
+                System.out.println("? Total sales loaded: " + sales.size());
+            }
+        } catch (SQLException e) {
+            System.err.println("? [ERROR] SQL Exception in getAllSales: " + e.getMessage());
+            e.printStackTrace();
+        }
+        
+        return sales;
+    }
